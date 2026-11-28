@@ -61,13 +61,13 @@ app.get('/health', async (req, res) => {
       timestamp: new Date().toISOString()
     });
   } catch (err) {
-    console.error('Error en /health:', err.message);
-    res.status(503).json({
-      status: 'error',
-      service: 'api',
-      database: 'disconnected'
-    });
-  }
+  console.error('Error en /health:', err);
+  res.status(503).json({
+    status: 'error',
+    service: 'api',
+    database: 'disconnected'
+  });
+}
 });
 
 app.get('/api/items', async (req, res) => {
